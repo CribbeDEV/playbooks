@@ -1,0 +1,14 @@
+- name: Install HA Proxy
+  ansible.builtin.apt:
+    pkg:
+      - haproxy
+
+- name: Fill config with webservers
+  ansible.builtin.template:
+    src: /srv/ansible/templates/haproxy.j2
+    dest: /etc/haproxy/haproxy.cfg
+
+- name: Restart HA Proxy
+  ansible.builtin.service:
+    name: haproxy
+    state: restarted

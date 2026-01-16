@@ -1,0 +1,19 @@
+
+- hosts: webservers
+  become: yes
+  pre_tasks:
+    - name: Set system hostname to inventory name
+      ansible.builtin.hostname:
+        name: "{{ hostname }}"
+  roles:
+    - role: webserver
+
+- hosts: proxy
+  become: yes
+  pre_tasks:
+    - name: Set system hostname to inventory name
+      ansible.builtin.hostname:
+        name: "{{ hostname }}"
+  roles:
+    - role: proxy
+
